@@ -808,3 +808,7 @@ None
 - Прибрав тестові дані, перезавантажив сторінку: 20 справжніх карток, `src/api/tvmaze.js` без змін у `git status`. Повернув темну тему. `npm run lint` і `npm run build` — без помилок.
 
 Не перевірено: справжній телефон і iOS Safari, Firefox, екранний диктор.
+
+## Deployment
+
+Сайт опубліковано на GitHub Pages: https://savchenko-maksym.github.io/searchTVseries/
