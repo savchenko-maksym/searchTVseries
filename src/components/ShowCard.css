@@ -3,9 +3,9 @@
   flex-direction: column;
   height: 100%;
   overflow: hidden;
-  background-color: #fff;
+  background-color: var(--color-surface);
   border-radius: 12px;
-  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.08);
+  box-shadow: var(--shadow-card);
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease;
@@ -13,12 +13,12 @@
 
 .show-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 20px rgba(16, 24, 40, 0.12);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .show-card__poster {
   aspect-ratio: 2 / 3;
-  background-color: #e9ecf1;
+  background-color: var(--color-surface-muted);
 }
 
 .show-card__image {
@@ -33,7 +33,7 @@
   align-items: center;
   justify-content: center;
   height: 100%;
-  color: #8a94a6;
+  color: var(--color-poster-text);
   font-size: 14px;
 }
 
@@ -47,7 +47,7 @@
 
 .show-card__title {
   margin: 0;
-  color: #1a1d23;
+  color: var(--color-text);
   font-size: 16px;
   font-weight: 600;
   line-height: 1.3;
@@ -55,7 +55,7 @@
 
 .show-card__title-uk {
   margin: 0;
-  color: #6b7280;
+  color: var(--color-text-muted);
   font-size: 14px;
   line-height: 1.3;
 }
@@ -71,10 +71,10 @@
 
 .show-card__genre {
   padding: 2px 8px;
-  color: #4b5563;
+  color: var(--color-chip-text);
   font-size: 12px;
   line-height: 1.4;
-  background-color: #f1f3f6;
+  background-color: var(--color-chip-bg);
   border-radius: 999px;
 }
 
@@ -84,15 +84,15 @@
   gap: 8px;
   margin-top: auto;
   padding-top: 8px;
-  color: #6b7280;
+  color: var(--color-text-muted);
   font-size: 14px;
 }
 
 .show-card__rating {
-  color: #b7791f;
+  color: var(--color-rating);
   font-weight: 600;
 }
 
 .show-card__rating--empty {
-  color: #9ca3af;
+  color: var(--color-text-subtle);
 }

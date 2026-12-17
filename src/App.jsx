@@ -1,15 +1,19 @@
 import { useEffect, useState } from 'react';
 import { fetchShowById, fetchShows, searchShows } from './api/tvmaze.js';
 import { useDebounce } from './hooks/useDebounce.js';
+import { useTheme } from './hooks/useTheme.js';
 import { findUkrainianMatchIds, mergeShowsById } from './utils/search.js';
 import Loader from './components/Loader.jsx';
 import ErrorMessage from './components/ErrorMessage.jsx';
 import SearchBar from './components/SearchBar.jsx';
 import ShowList from './components/ShowList.jsx';
+import ThemeToggle from './components/ThemeToggle.jsx';
 
 const SEARCH_DELAY_MS = 400;
 
 function App() {
+  const { theme, toggleTheme } = useTheme();
+
   const [shows, setShows] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -141,8 +145,11 @@ function App() {
   return (
     <div className="page">
       <header className="page__header">
-        <h1 className="page__title">SearchTVseries</h1>
-        <p className="page__subtitle">Discover TV shows from TVmaze</p>
+        <div>
+          <h1 className="page__title">SearchTVseries</h1>
+          <p className="page__subtitle">Discover TV shows from TVmaze</p>
+        </div>
+        <ThemeToggle theme={theme} onToggle={toggleTheme} />
       </header>
 
       <SearchBar value={query} onChange={setQuery} />

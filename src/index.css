@@ -4,12 +4,70 @@
   box-sizing: border-box;
 }
 
+/* Light theme: the default, also when data-theme is missing. */
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --color-bg: #f6f7f9;
+  --color-surface: #fff;
+  --color-surface-muted: #e9ecf1;
+  --color-chip-bg: #f1f3f6;
+  --color-chip-text: #4b5563;
+  --color-text: #1a1d23;
+  --color-text-muted: #6b7280;
+  --color-text-subtle: #6b7280;
+  --color-poster-text: #5b6372;
+  --color-border: #d8dde5;
+  --color-border-strong: #6b7280;
+  --color-focus-ring: rgba(107, 114, 128, 0.2);
+  --color-accent: #3b82f6;
+  --color-spinner-track: #dde2ea;
+  --color-rating: #975a16;
+  --color-error-bg: #fef2f2;
+  --color-error-border: #fecaca;
+  --color-error-title: #b91c1c;
+  --color-error-text: #7f1d1d;
+
+  --shadow-card: 0 1px 3px rgba(16, 24, 40, 0.08);
+  --shadow-card-hover: 0 8px 20px rgba(16, 24, 40, 0.12);
+  --shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.06);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-bg: #0f1115;
+  --color-surface: #1a1d24;
+  --color-surface-muted: #262a33;
+  --color-chip-bg: #262a33;
+  --color-chip-text: #c4c9d2;
+  --color-text: #e6e8ec;
+  --color-text-muted: #a0a7b4;
+  --color-text-subtle: #9aa1ae;
+  --color-poster-text: #a0a7b4;
+  --color-border: #353a45;
+  --color-border-strong: #8b93a1;
+  --color-focus-ring: rgba(160, 167, 180, 0.3);
+  --color-accent: #60a5fa;
+  --color-spinner-track: #353a45;
+  --color-rating: #f0b54a;
+  --color-error-bg: #2a1215;
+  --color-error-border: #7f1d1d;
+  --color-error-title: #fca5a5;
+  --color-error-text: #fecaca;
+
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-card-hover: 0 8px 20px rgba(0, 0, 0, 0.5);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
 body {
   margin: 0;
-  color: #1a1d23;
+  color: var(--color-text);
   font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
   line-height: 1.5;
-  background-color: #f6f7f9;
+  background-color: var(--color-bg);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -24,6 +82,10 @@ img {
 }
 
 .page__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
   margin-bottom: 32px;
 }
 
@@ -36,12 +98,12 @@ img {
 
 .page__subtitle {
   margin: 4px 0 0;
-  color: #6b7280;
+  color: var(--color-text-muted);
 }
 
 .search-empty {
   margin: 48px 0;
-  color: #6b7280;
+  color: var(--color-text-muted);
   text-align: center;
 }
 
