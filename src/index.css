@@ -39,6 +39,12 @@ img {
   color: #6b7280;
 }
 
+.search-empty {
+  margin: 48px 0;
+  color: #6b7280;
+  text-align: center;
+}
+
 @media (max-width: 480px) {
   .page {
     padding: 20px 16px 32px;
