@@ -28,10 +28,12 @@
   --color-error-border: #fecaca;
   --color-error-title: #b91c1c;
   --color-error-text: #7f1d1d;
+  --color-backdrop: rgba(16, 24, 40, 0.55);
 
   --shadow-card: 0 1px 3px rgba(16, 24, 40, 0.08);
   --shadow-card-hover: 0 8px 20px rgba(16, 24, 40, 0.12);
   --shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.06);
+  --shadow-modal: 0 20px 48px rgba(16, 24, 40, 0.24);
 }
 
 :root[data-theme='dark'] {
@@ -56,10 +58,12 @@
   --color-error-border: #7f1d1d;
   --color-error-title: #fca5a5;
   --color-error-text: #fecaca;
+  --color-backdrop: rgba(0, 0, 0, 0.7);
 
   --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.4);
   --shadow-card-hover: 0 8px 20px rgba(0, 0, 0, 0.5);
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-modal: 0 20px 48px rgba(0, 0, 0, 0.6);
 }
 
 body {

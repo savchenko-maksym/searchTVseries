@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ukrainianTitles } from '../data/ukrainianTitles.js';
 import './ShowCard.css';
 
-function ShowCard({ show }) {
+function ShowCard({ show, onSelect }) {
   const [hasImageError, setHasImageError] = useState(false);
 
   const title = show.name || 'Untitled';
@@ -32,7 +32,17 @@ function ShowCard({ show }) {
       </div>
 
       <div className="show-card__body">
-        <h2 className="show-card__title">{title}</h2>
+        <h2 className="show-card__title">
+          {/* Its ::after covers the whole card, so a click anywhere opens the details. */}
+          <button
+            type="button"
+            className="show-card__button"
+            aria-haspopup="dialog"
+            onClick={() => onSelect(show)}
+          >
+            {title}
+          </button>
+        </h2>
         {ukrainianTitle && (
           <p className="show-card__title-uk" lang="uk">
             {ukrainianTitle}

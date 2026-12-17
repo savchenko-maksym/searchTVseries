@@ -7,6 +7,7 @@ import Loader from './components/Loader.jsx';
 import ErrorMessage from './components/ErrorMessage.jsx';
 import SearchBar from './components/SearchBar.jsx';
 import ShowList from './components/ShowList.jsx';
+import ShowDetailsModal from './components/ShowDetailsModal.jsx';
 import ThemeToggle from './components/ThemeToggle.jsx';
 
 const SEARCH_DELAY_MS = 400;
@@ -21,6 +22,9 @@ function App() {
   const [query, setQuery] = useState('');
   // { term, results, error } of the last finished search, or null.
   const [searchState, setSearchState] = useState(null);
+
+  // The show in the details window, or null when the window is closed.
+  const [selectedShow, setSelectedShow] = useState(null);
 
   // A blank field resets the debounced value at once, so an old term
   // cannot come back when the user types again within the delay.
@@ -116,7 +120,9 @@ function App() {
       <>
         {isLoading && <Loader />}
         {error && <ErrorMessage />}
-        {!isLoading && !error && <ShowList shows={shows} />}
+        {!isLoading && !error && (
+          <ShowList shows={shows} onShowSelect={setSelectedShow} />
+        )}
       </>
     );
   }
@@ -137,7 +143,7 @@ function App() {
     return (
       <>
         {searchError && <ErrorMessage title="Could not search shows." />}
-        <ShowList shows={results} />
+        <ShowList shows={results} onShowSelect={setSelectedShow} />
       </>
     );
   }
@@ -155,6 +161,13 @@ function App() {
       <SearchBar value={query} onChange={setQuery} />
 
       <main>{searchTerm ? renderSearchResults() : renderCatalog()}</main>
+
+      {selectedShow && (
+        <ShowDetailsModal
+          show={selectedShow}
+          onClose={() => setSelectedShow(null)}
+        />
+      )}
     </div>
   );
 }
